@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FANZA RANDOM GACHA</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      margin-bottom: 30px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 18px 40px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 40px;
+    }
+
+    #result img {
+      max-width: 300px;
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .link {
+      display: inline-block;
+      padding: 15px 25px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>FANZA RANDOM</h1>
+
+  <p class="description">
+    今日見る作品をランダムで決定！
+  </p>
+
+  <button onclick="gacha()">
+    ガチャを回す
+  </button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+const works = [
+
+  {
+    title: "テスト作品A",
+    image: "https://via.placeholder.com/300x400",
+    url: "#"
+  },
+
+  {
+    title: "テスト作品B",
+    image: "https://via.placeholder.com/300x400",
+    url: "#"
+  },
+
+  {
+    title: "テスト作品C",
+    image: "https://via.placeholder.com/300x400",
+    url: "#"
+  }
+
+];
+
+function gacha() {
+
+  const randomIndex =
+    Math.floor(Math.random() * works.length);
+
+  const work = works[randomIndex];
+
+  document.getElementById("result").innerHTML = `
+
+    <h2>あなたの今日の1本</h2>
+
+    <img src="${work.image}">
+
+    <div class="title">
+      ${work.title}
+    </div>
+
+    <a class="link" href="${work.url}">
+      この作品を見る
+    </a>
+
+  `;
+
+}
+
+</script>
+
+</body>
+</html>
